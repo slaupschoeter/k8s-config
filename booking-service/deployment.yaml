@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-booking-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-booking
+  template:
+    metadata:
+      labels:
+        app: java-booking
+    spec:
+      containers:
+      - name: java-booking
+        image: 937792903323.dkr.ecr.eu-west-3.amazonaws.com/camunda-java-service:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: spring.rabbitmq.host
+          value: "rabbitmq-service"
+        - name: ZEEBE_CLIENT_CLOUD_CLUSTERID
+          value: 7bc2c2fe-3cf9-4950-9df3-86f75b0b64c4
+        - name: ZEEBE_CLIENT_CLOUD_CLIENTID
+          value: WSF9GRDRr.hs45KJ~Tp8M7N_.XC7KoAU
+        - name: ZEEBE_CLIENT_CLOUD_CLIENTSECRET
+          value: PkLQmENeEeQ~ogi_~spFTn86RmYxCzuHVPVlxCi4wj.Q1V0MBbiL0aTPOygbfoiU
+        - name: ZEEBE_CLIENT_CLOUD_REGION
+          value: cdg-1
