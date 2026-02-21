@@ -18,7 +18,7 @@ spec:
         ports:
         - containerPort: 8080
         env:
-        - name: spring.rabbitmq.host
+        - name: SPRING_RABBITMQ_HOST
           value: "rabbitmq-service"
         - name: ZEEBE_CLIENT_CLOUD_CLUSTERID
           value: 7bc2c2fe-3cf9-4950-9df3-86f75b0b64c4
