@@ -28,3 +28,5 @@ spec:
           value: PkLQmENeEeQ~ogi_~spFTn86RmYxCzuHVPVlxCi4wj.Q1V0MBbiL0aTPOygbfoiU
         - name: ZEEBE_CLIENT_CLOUD_REGION
           value: cdg-1
+        - name: TICKET_ENDPOINT
+          value: "http://node-fake-services:3000/ticket"
