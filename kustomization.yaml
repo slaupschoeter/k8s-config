@@ -4,9 +4,11 @@ kind: Kustomization
 resources:
   - rabbitmq/
   - booking-service/
-  - fake-service/
+  - payment-service/
+  - seat-service/
+  - ticket-service/
 
 labels:
-  - includeSelectors: false  # <-- THIS IS THE CRITICAL FIX
+  - includeSelectors: false
     pairs:
       app: camunda-ticket-booking
